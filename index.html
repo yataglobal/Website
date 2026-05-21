@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Yata Global - Strategic technology consulting and digital transformation driving growth.">
+    <title>Yata Global | Enterprise Technology & Consulting</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Three Color Scheme inspired by premium consulting */
+            --color-primary: #0A2540;
+            /* Deep Navy */
+            --color-accent: #635BFF;
+            /* Vivid Indigo/Blue */
+            --color-light: #F6F9FC;
+            /* Soft Cloud / Gray */
+
+            --text-main: #425466;
+            /* Slate gray text */
+            --text-heading: #0A2540;
+            --bg-white: #ffffff;
+            --border-color: #E6EBF1;
+
+            --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--color-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-accent {
+            background-color: var(--color-accent);
+            color: #fff;
+            box-shadow: 0 4px 6px rgba(99, 91, 255, 0.2);
+        }
+
+        .btn-accent:hover {
+            background-color: #534be8;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(99, 91, 255, 0.3);
+            color: #fff !important;
+        }
+
+        .btn-dark {
+            background-color: var(--color-primary);
+            color: #fff;
+        }
+
+        .btn-dark:hover {
+            background-color: #06182a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            transform: translateY(-1px);
+        }
+
+        /* Common Section Styles */
+        section {
+            padding: 100px 24px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: var(--color-light);
+            color: var(--color-accent);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--text-heading);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 42px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        p.lead {
+            font-size: 20px;
+            color: var(--text-main);
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 140px 24px 120px;
+            background-color: var(--color-primary);
+            color: #fff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920&opacity=0.2') center/cover no-repeat;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: #A0B2C6;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-controls {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Abstract Shape */
+        .shape-blob {
+            position: absolute;
+            right: -20%;
+            bottom: -20%;
+            width: 600px;
+            height: 600px;
+            background: var(--color-accent);
+            filter: blur(100px);
+            opacity: 0.3;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Services Grid Section */
+        .services-section {
+            background-color: var(--color-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 48px 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-accent);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            color: var(--color-accent);
+            margin-bottom: 24px;
+            background: rgba(99, 91, 255, 0.1);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 0;
+        }
+
+        /* Engagement / About Section */
+        .engagement-section {
+            background-color: var(--bg-white);
+        }
+
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .engagement-image {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            color: var(--color-accent);
+            margin-bottom: 4px;
+            letter-spacing: -1px;
+        }
+
+        .stat-item p {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            background-color: var(--color-primary);
+            color: #fff;
+        }
+
+        .projects-section .section-header h2 {
+            color: #fff;
+        }
+
+        .projects-section .section-header p.lead {
+            color: #A0B2C6;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #112F4C;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 32px;
+        }
+
+        .project-content h3 {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-decoration: none;
+            margin-top: 16px;
+        }
+
+        .project-link:hover {
+            color: #8c86ff;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: var(--color-light);
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .testi-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .testi-card p {
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 24px;
+            color: var(--text-main);
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .author-info span {
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--bg-white);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 24px 0;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .faq-icon {
+            color: var(--color-accent);
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding-top: 16px;
+            color: var(--text-main);
+            font-size: 16px;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA & Footer */
+        .cta-section {
+            background-color: var(--color-accent);
+            color: white;
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        footer {
+            background-color: #051323;
+            color: #A0B2C6;
+            padding: 64px 24px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 64px;
+            max-width: 1280px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #A0B2C6;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+
+            .hero-container,
+            .engagement-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 40px;
+            }
+
+            .hero-controls {
+                justify-content: center;
+            }
+
+            .stats-row {
+                justify-content: center;
+            }
+
+            .testi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .footer-logo {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="#0A2540" />
+                    <path d="M9 10L16 19L23 10" stroke="#fff" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M16 19V24" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                Yata Global
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#engagement">Engagement</a></li>
+                <li><a href="careers.html">Careers</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#contact" class="btn btn-accent" style="color: white; padding: 10px 20px;">Get Started</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="shape-blob"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Providing Complete Digital Solutions</h1>
+                    <p>We blend creative, strategic planning with expert knowledge customized to tackle the toughest
+                        challenges for businesses globally.</p>
+                    <div class="hero-controls">
+                        <a href="#services" class="btn btn-accent">Explore Services</a>
+                        <a href="#contact" class="btn btn-outline"
+                            style="color: white; border-color: rgba(255,255,255,0.5);">Contact Us</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
+                        alt="Team Collaboration" class="hero-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Our Services</span>
+                    <h2>Our Experience Proves It All</h2>
+                    <p class="lead">Building meaningful connections means listening actively, responding thoughtfully,
+                        and showing up when it matters most.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3>Cloud Infrastructure</h3>
+                        <p>Architect, migrate, and optimize your infrastructure on advanced cloud platforms including
+                            AWS, Azure.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Cybersecurity</h3>
+                        <p>Fortify your enterprise with comprehensive security paradigms and continuous threat
+                            monitoring.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <h3>IT Strategy</h3>
+                        <p>Strategic planning, advisory, and digital transformation roadmaps to future-proof your
+                            organization.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Data Analytics</h3>
+                        <p>Deploy sophisticated business intelligence, predictive analytics platforms, and intelligent
+                            systems.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3>Software Engineering</h3>
+                        <p>Bespoke application development and system integrations executed with modern technology
+                            stacks.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Infrastructure Mgt.</h3>
+                        <p>Guarantee operational resilience with 24/7 monitoring, robust maintenance, and optimization.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engagement Section -->
+        <section id="engagement" class="engagement-section">
+            <div class="container">
+                <div class="engagement-grid">
+                    <div>
+                        <span class="section-badge">Engagement</span>
+                        <h2>We Give The Best For Our Clients</h2>
+                        <p class="lead" style="margin-bottom: 24px;">We invest in people, processes, and purpose. When
+                            you align your goals with meaningful action, you don't just scale — you lead.</p>
+                        <p>We are driven by a fervent commitment to forge profound connections between brands, services,
+                            and campaigns fostering enduring and prosperous relationships between businesses and
+                            customers.</p>
+
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <h3>50+</h3>
+                                <p>Global Clients</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>98%</h3>
+                                <p>Success Rate</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>300+</h3>
+                                <p>Projects Done</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1000"
+                            alt="Engagement" class="engagement-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge" style="background: rgba(255,255,255,0.1); color: white;">Case
+                        Studies</span>
+                    <h2>We Have Carried Out Various Kinds of Projects</h2>
+                    <p class="lead">From refining operations to understanding customer behavior, every decision plays a
+                        role in shaping your path forward.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+                            alt="Financial Restructuring" class="project-img">
+                        <div class="project-content">
+                            <h3>Financial Restructuring for a Growing Business Startup</h3>
+                            <a href="#" class="project-link">Read Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800"
+                            alt="Business Strategy" class="project-img">
+                        <div class="project-content">
+                            <h3>Business Strategy and Expansion for a Manufacturing Company</h3>
+                            <a href="#" class="project-link">Read Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+                            alt="Retail Enhancement" class="project-img">
+                        <div class="project-content">
+                            <h3>Profitability Enhancement for Retail Chain Strategies</h3>
+                            <a href="#" class="project-link">Read Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Testimonials</span>
+                    <h2>What Our Clients Say</h2>
+                </div>
+
+                <div class="testi-grid">
+                    <div class="testi-card">
+                        <p>"I am happy to say we finally hired the Yata Global team and they've worked closely with us
+                            throughout the process, staying on task, on target, and on budget. I also appreciate their
+                            quick responses."</p>
+                        <div class="testi-author">
+                            <div class="author-avatar">J</div>
+                            <div class="author-info">
+                                <h4>CTO, Tech Solutions Co.</h4>
+                                <span>Software Infrastructure</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testi-card">
+                        <p>"They brought structure, clarity, and a clear plan from day one. What stood out the most was
+                            their responsiveness and genuine dedication to getting things right. We're finally proud of
+                            our online presence!"</p>
+                        <div class="testi-author">
+                            <div class="author-avatar">S</div>
+                            <div class="author-info">
+                                <h4>Founder, Innovate Ventures</h4>
+                                <span>Digital Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testi-card">
+                        <p>"Yata Global delivered exactly what we needed — functional, professional systems built on
+                            time and within budget. Their communication was seamless, and their attention to detail made
+                            a big difference."</p>
+                        <div class="testi-author">
+                            <div class="author-avatar">R</div>
+                            <div class="author-info">
+                                <h4>CFO, Global Corp</h4>
+                                <span>Cloud Migration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">FAQ</span>
+                    <h2>Need More Questions?</h2>
+                    <p class="lead">Whether you're curious about how things work, looking for more details, or just need
+                        quick clarification, our FAQ section is here to help.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How do I know which service is right for my business?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            We offer free consultations to understand your goals and recommend the best strategy
+                            tailored to your specific enterprise needs.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Do you provide ongoing support after project completion?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, we offer maintenance, security monitoring, and support packages tailored to your
+                            infrastructure requirements.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How long does it take to see results?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            You can start seeing process optimization results within days, though long-term digital
+                            transformation success requires ongoing strategic alignment.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What regions do you serve?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            We operate globally with our primary hubs being YCS (US) and YS (India), providing
+                            round-the-clock delivery.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contact" class="cta-section">
+            <div class="container">
+                <h2>Ready to Transform Your Business?</h2>
+                <p class="lead" style="margin-bottom: 32px; color: #E6EBF1;">Contact our Global Headquarters today.</p>
+
+                <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;">
+                    <a href="mailto:hr@yataglobal.com" class="btn btn-dark"
+                        style="padding: 16px 32px; font-size: 16px;">
+                        Email US: hr@yataglobal.com
+                    </a>
+                    <a href="tel:+19084239752" class="btn btn-outline"
+                        style="padding: 16px 32px; font-size: 16px; color: white; border-color: white;">
+                        YCS (US): +1 9084239752
+                    </a>
+                    <a href="tel:+919966555117" class="btn btn-outline"
+                        style="padding: 16px 32px; font-size: 16px; color: white; border-color: white;">
+                        YS (IN): +91 9966555117
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#635BFF" />
+                        <path d="M9 10L16 19L23 10" stroke="white" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M16 19V24" stroke="white" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                    Yata Global
+                </div>
+                <p>Strategic technology consulting and sophisticated digital transformation driving sustainable growth
+                    and innovation.</p>
+
+                <div style="display: flex; gap: 16px; margin-top: 24px;">
+                    <!-- Social icons here -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+                        style="color: #A0B2C6; cursor:pointer;">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="index.html">Home</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Work</a>
+                <a href="careers.html">Careers</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <a href="mailto:hr@yataglobal.com">hr@yataglobal.com</a>
+                <a href="#">US: +1 908-423-9752</a>
+                <a href="#">India: +91 99665-55117</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; <span id="year"></span> Yata Consulting Solutions LLC. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // FAQ Toggle Logic
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
